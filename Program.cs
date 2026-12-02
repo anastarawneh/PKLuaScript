@@ -167,7 +167,7 @@ async void SetupServer()
     }
 }
 
-using FileSystemWatcher watcher = new FileSystemWatcher(".");
+using FileSystemWatcher watcher = new(".");
 watcher.Filter = "temp.txt";
 
 Task.Factory.StartNew(SetupServer, TaskCreationOptions.LongRunning);
@@ -250,8 +250,8 @@ while (true)
         string command = input.Split("(")[0];
         int startIndex = input.IndexOf('(') + 1;
         int endIndex = input.LastIndexOf(')');
-        string rawArguments = input.Substring(startIndex, endIndex - startIndex);
-        List<string> argList = rawArguments.Split(",").Select(x => x.Trim()).ToList();
+        string rawArguments = input[startIndex..endIndex];
+        List<string> argList = [.. rawArguments.Split(",").Select(x => x.Trim())];
         string arguments = "";
         switch (command)
         {
